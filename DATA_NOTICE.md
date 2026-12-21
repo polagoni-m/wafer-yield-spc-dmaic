@@ -8,7 +8,7 @@ The MIT licence in `LICENSE` covers the code only. Data used or redistributed he
   (the Python folder holds `WM811K.pkl`, the same table often distributed as `LSWMD.pkl`).
 * Terms, quoted from the `readme.txt` shipped inside the archive:
 
-  > Copyright 2015 Jyh-Shing Roger Jang
+  > Copyright 2015 Jyh-Shing Roger Jang (roger.jang@gmail.com)
   >
   > Redistribution and use of this data set, with or without modification, are permitted provided that the
   > following conditions are met:
@@ -23,7 +23,8 @@ The MIT licence in `LICENSE` covers the code only. Data used or redistributed he
   >    [2] MIR-WM811K: Dataset for wafer map failure pattern recognition, 2015 http://mirlab.org/dataset/public/
 
 * What this repository redistributes: only `tests/fixtures/wm811k_sample.npz`, 27 unmodified wafer maps
-  (3 per class) copied from the dataset for unit tests, under the conditions above. The raw pickle is not
+  (3 per class) copied from the dataset for unit tests, under the conditions above (the notice is quoted
+  verbatim from the archive's `readme.txt`; the maps are byte-identical to the source pickle). The raw pickle is not
   committed. Everything in `results/` is derived statistics.
 
 ## UCI SECOM

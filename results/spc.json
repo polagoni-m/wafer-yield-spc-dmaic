@@ -1,0 +1,158 @@
+{
+  "product_die_count": 710,
+  "n_wafers": 27317,
+  "n_lots": 1116,
+  "assumptions": {
+    "time_order": "lot number order used as proxy for time",
+    "subgroup_n": 5,
+    "min_wafers_per_lot": 20,
+    "phase1_lots": null,
+    "subgroup_sampling_seed": 7,
+    "yield_lsl": 0.8
+  },
+  "xbar_r": {
+    "constants": {
+      "n": 5,
+      "A2": 0.5768193340850857,
+      "D3": 0.0,
+      "D4": 2.114499145095887,
+      "d2": 2.3259289472810396,
+      "d3": 0.8640819410994985
+    },
+    "xbarbar": 0.1925208070401002,
+    "rbar": 0.08004842423035549,
+    "sigma_within": 0.03441567908767392,
+    "xbar_ucl": 0.23869428579921428,
+    "xbar_lcl": 0.1463473282809861,
+    "r_ucl": 0.1692623246013596,
+    "r_lcl": 0.0,
+    "n_subgroups": 1116,
+    "xbar_signals": {
+      "rule1_count": 122,
+      "rule2_count": 124,
+      "rule3_count": 131,
+      "rule4_count": 64,
+      "points": 1116,
+      "center": 0.1925208070401002,
+      "points_out_of_control_any_rule": 299,
+      "fraction_beyond_3sigma": 0.10931899641577061
+    },
+    "r_signals": {
+      "rule1_count": 74,
+      "rule2_count": 27,
+      "rule3_count": 47,
+      "rule4_count": 47,
+      "points": 1116,
+      "center": 0.08004842423035549,
+      "points_out_of_control_any_rule": 171,
+      "fraction_beyond_3sigma": 0.06630824372759857
+    }
+  },
+  "i_mr_lot_mean_density": {
+    "center": 0.19239851644596673,
+    "mrbar": 0.028325955538125173,
+    "sigma": 0.02510322448706419,
+    "ucl": 0.2677081899071593,
+    "lcl": 0.11708884298477415,
+    "signals": {
+      "rule1_count": 25,
+      "rule2_count": 10,
+      "rule3_count": 26,
+      "rule4_count": 110,
+      "points": 1116,
+      "center": 0.19239851644596673,
+      "points_out_of_control_any_rule": 158,
+      "fraction_beyond_3sigma": 0.022401433691756272
+    }
+  },
+  "lot_screen": {
+    "min_wafers_per_lot": 20,
+    "lots_total": 3773,
+    "lots_full": 2200,
+    "lots_partial": 1573,
+    "wafers_in_partial_lots": 13095,
+    "mean_lot_density_full": 0.0984027125037061,
+    "mean_lot_density_partial": 0.20827987319320812,
+    "median_lot_density_full": 0.14652272895502186,
+    "median_lot_density_partial": 0.1587679292026514,
+    "stratum_split_density": 0.05,
+    "full_lots_low_fail_stratum": 1084,
+    "full_lots_main_stratum": 1116,
+    "low_fail_stratum_frac": 0.49272727272727274,
+    "low_fail_stratum_mean_fails_per_wafer": 1.106520019586425,
+    "main_stratum_mean_fails_per_wafer": 118.41578504228136,
+    "gap_between_strata": [
+      0.013390383213896509,
+      0.13377696790395105
+    ]
+  },
+  "variance_split_density": {
+    "sigma_within_lot_from_rbar": 0.03441567908767392,
+    "sigma_of_subgroup_means": 0.03868389342858078,
+    "expected_sigma_of_means_if_only_within": 0.015391159586371366
+  },
+  "attribute_charts": {
+    "p": {
+      "rule1_count": 741,
+      "rule2_count": 615,
+      "rule3_count": 414,
+      "rule4_count": 108,
+      "points": 1116,
+      "center": 0.1667827958341991,
+      "points_out_of_control_any_rule": 880,
+      "fraction_beyond_3sigma": 0.6639784946236559
+    },
+    "p_laney": {
+      "rule1_count": 25,
+      "rule2_count": 12,
+      "rule3_count": 28,
+      "rule4_count": 108,
+      "points": 1116,
+      "center": 0.1667827958341991,
+      "points_out_of_control_any_rule": 154,
+      "fraction_beyond_3sigma": 0.022401433691756272
+    },
+    "u": {
+      "rule1_count": 711,
+      "rule2_count": 590,
+      "rule3_count": 399,
+      "rule4_count": 108,
+      "points": 1116,
+      "center": 118.41578504228136,
+      "points_out_of_control_any_rule": 856,
+      "fraction_beyond_3sigma": 0.6370967741935484
+    },
+    "u_laney": {
+      "rule1_count": 25,
+      "rule2_count": 12,
+      "rule3_count": 28,
+      "rule4_count": 108,
+      "points": 1116,
+      "center": 118.41578504228136,
+      "points_out_of_control_any_rule": 154,
+      "fraction_beyond_3sigma": 0.022401433691756272
+    }
+  },
+  "laney_sigma_z": {
+    "p": 6.756934950581477,
+    "u": 6.167779686320273
+  },
+  "capability_die_yield": {
+    "n": 27317,
+    "mean": 0.8332172041658009,
+    "sigma_within": 0.026544609383643773,
+    "sigma_overall": 0.04044908821330874,
+    "lsl": 0.8,
+    "usl": null,
+    "Cpk": 0.4171242917374731,
+    "Ppk": 0.2737367361709083,
+    "Ppk_percentile": 0.12115125441679858,
+    "observed_fraction_out_of_spec": 0.1280155214701468,
+    "skewness": -3.358307482513858,
+    "anderson_darling_stat": 822.8969753968086,
+    "anderson_darling_crit_5pct": 0.787,
+    "shapiro_wilk_p": 7.681264423253755e-65,
+    "shapiro_wilk_n": 5000,
+    "normal_at_5pct": false
+  }
+}

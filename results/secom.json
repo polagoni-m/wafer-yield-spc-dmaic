@@ -1,0 +1,180 @@
+{
+  "data": {
+    "n_runs": 1567,
+    "n_sensors": 590,
+    "n_fail": 104,
+    "fail_rate": 0.06636885768985322,
+    "date_range": [
+      "NaT",
+      "NaT"
+    ],
+    "missing_cell_frac": 0.04537548808583821
+  },
+  "preprocessing": {
+    "max_missing_frac": 0.5,
+    "dropped_missing": 28,
+    "dropped_constant": 116,
+    "kept_after_screen": 446,
+    "imputation": "median (fit per training fold)",
+    "selection": "SelectKBest(f_classif, k=40) inside each fold"
+  },
+  "cv": {
+    "scheme": "RepeatedStratifiedKFold 5 x 3",
+    "folds": 15,
+    "pr_auc_baseline_prevalence": 0.06636885768985322
+  },
+  "models": {
+    "logistic_regression": {
+      "roc_auc": {
+        "mean": 0.710441778781112,
+        "std": 0.05327059072034341
+      },
+      "pr_auc": {
+        "mean": 0.17223689614456997,
+        "std": 0.05402994931637651
+      },
+      "balanced_accuracy": {
+        "mean": 0.6462750991274999,
+        "std": 0.05041932435019528
+      }
+    },
+    "random_forest": {
+      "roc_auc": {
+        "mean": 0.7467048557076144,
+        "std": 0.04089870543351225
+      },
+      "pr_auc": {
+        "mean": 0.20100647369580082,
+        "std": 0.0712872378852263
+      },
+      "balanced_accuracy": {
+        "mean": 0.49954493742889644,
+        "std": 0.0012009070828481155
+      }
+    }
+  },
+  "n_sensors_bh_q_below_0.05": 20,
+  "top_candidates": [
+    {
+      "sensor": "S059",
+      "mw_p": 5.6786377604731255e-11,
+      "bh_q": 2.532672441171014e-08,
+      "rank_biserial": 0.38408046280642427,
+      "perm_importance_auc": 0.054640181213653556,
+      "lr_top10_freq": 1.0,
+      "rank_mw": 1.0,
+      "rank_perm": 1.0,
+      "rank_lr": 2.0,
+      "mean_rank": 1.3333333333333333
+    },
+    {
+      "sensor": "S129",
+      "mw_p": 4.831540255418541e-05,
+      "bh_q": 0.0026935836923958367,
+      "rank_biserial": 0.23799068881599839,
+      "perm_importance_auc": 0.006121860591447782,
+      "lr_top10_freq": 1.0,
+      "rank_mw": 8.0,
+      "rank_perm": 6.0,
+      "rank_lr": 2.0,
+      "mean_rank": 5.333333333333333
+    },
+    {
+      "sensor": "S021",
+      "mw_p": 0.0004461412473224361,
+      "bh_q": 0.01421278545041475,
+      "rank_biserial": 0.20673236555855135,
+      "perm_importance_auc": 0.006975805444177044,
+      "lr_top10_freq": 0.9333333333333333,
+      "rank_mw": 14.0,
+      "rank_perm": 4.0,
+      "rank_lr": 4.0,
+      "mean_rank": 7.333333333333333
+    },
+    {
+      "sensor": "S348",
+      "mw_p": 0.001602322652465056,
+      "bh_q": 0.03761241594733763,
+      "rank_biserial": 0.18505105040893777,
+      "perm_importance_auc": 0.005913369404883738,
+      "lr_top10_freq": 1.0,
+      "rank_mw": 19.0,
+      "rank_perm": 7.0,
+      "rank_lr": 2.0,
+      "mean_rank": 9.333333333333334
+    },
+    {
+      "sensor": "S103",
+      "mw_p": 9.550429878231896e-09,
+      "bh_q": 2.1297458628457127e-06,
+      "rank_biserial": 0.3363344390038434,
+      "perm_importance_auc": 0.008266994778753175,
+      "lr_top10_freq": 0.06666666666666667,
+      "rank_mw": 2.0,
+      "rank_perm": 3.0,
+      "rank_lr": 29.0,
+      "mean_rank": 11.333333333333334
+    },
+    {
+      "sensor": "S124",
+      "mw_p": 0.0004928452773214519,
+      "bh_q": 0.014653932912357838,
+      "rank_biserial": 0.20414506401439003,
+      "perm_importance_auc": 0.00493251859421387,
+      "lr_top10_freq": 0.2,
+      "rank_mw": 15.0,
+      "rank_perm": 9.0,
+      "rank_lr": 13.5,
+      "mean_rank": 12.5
+    },
+    {
+      "sensor": "S121",
+      "mw_p": 0.0031797686364494434,
+      "bh_q": 0.05672707247425807,
+      "rank_biserial": 0.17281240080414761,
+      "perm_importance_auc": 0.003994636020443689,
+      "lr_top10_freq": 0.8666666666666667,
+      "rank_mw": 25.0,
+      "rank_perm": 11.0,
+      "rank_lr": 5.0,
+      "mean_rank": 13.666666666666666
+    },
+    {
+      "sensor": "S316",
+      "mw_p": 0.0001907070076583606,
+      "bh_q": 0.006579027282754774,
+      "rank_biserial": -0.2186875197306114,
+      "perm_importance_auc": 0.0025987892208847035,
+      "lr_top10_freq": 0.13333333333333333,
+      "rank_mw": 12.0,
+      "rank_perm": 15.0,
+      "rank_lr": 18.5,
+      "mean_rank": 15.166666666666666
+    },
+    {
+      "sensor": "S130",
+      "mw_p": 0.008327591922210454,
+      "bh_q": 0.08843109517394912,
+      "rank_biserial": 0.1546793990053963,
+      "perm_importance_auc": 0.006355343608604633,
+      "lr_top10_freq": 0.4666666666666667,
+      "rank_mw": 42.0,
+      "rank_perm": 5.0,
+      "rank_lr": 7.0,
+      "mean_rank": 18.0
+    },
+    {
+      "sensor": "S163",
+      "mw_p": 0.004581631291229939,
+      "bh_q": 0.07046232951339837,
+      "rank_biserial": 0.16692122773697426,
+      "perm_importance_auc": 0.001560177423939181,
+      "lr_top10_freq": 0.2,
+      "rank_mw": 29.0,
+      "rank_perm": 20.0,
+      "rank_lr": 13.5,
+      "mean_rank": 20.833333333333332
+    }
+  ],
+  "interpretation": "statistical association with the pass/fail label only; not evidence of causation"
+}

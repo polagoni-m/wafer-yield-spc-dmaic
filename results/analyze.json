@@ -1,0 +1,107 @@
+{
+  "pareto_by_wafers": {
+    "Edge-Ring": 9680,
+    "Edge-Loc": 5189,
+    "Center": 4294,
+    "Loc": 3593,
+    "Scratch": 1193,
+    "Random": 866,
+    "Donut": 555,
+    "Near-full": 149
+  },
+  "pareto_by_wafers_cum_pct": {
+    "Edge-Ring": 37.93252086680513,
+    "Edge-Loc": 58.26638974881461,
+    "Center": 75.09306791018457,
+    "Loc": 89.17277322779105,
+    "Scratch": 93.8477213056938,
+    "Random": 97.2412712096869,
+    "Donut": 99.4161213213684,
+    "Near-full": 100.0
+  },
+  "pareto_by_excess_fail_dies": {
+    "Edge-Ring": 676568.2289071055,
+    "Edge-Loc": 426004.0725883618,
+    "Random": 383452.6077327694,
+    "Center": 374660.46613194863,
+    "Donut": 151646.983841925,
+    "Near-full": 96274.2797170226,
+    "Loc": 95402.63029294356,
+    "Scratch": -60668.25987291502
+  },
+  "pareto_by_excess_fail_dies_cum_pct": {
+    "Edge-Ring": 31.566056262587267,
+    "Edge-Loc": 51.44175829656777,
+    "Random": 69.33217359035231,
+    "Center": 86.81238156936469,
+    "Donut": 93.88764319041123,
+    "Near-full": 98.37942864580667,
+    "Loc": 102.83054631104271,
+    "Scratch": 100.0
+  },
+  "none_baseline_fail_rate": 0.08966494508016869,
+  "n_patterned_wafers": 25519,
+  "tests": {
+    "H1_yield_differs_by_pattern": {
+      "test": "Kruskal-Wallis",
+      "H": 6158.358981015153,
+      "p": 0.0,
+      "n": 25519,
+      "epsilon_squared": 0.24112574893242733,
+      "median_yield_by_class": {
+        "Center": 0.7495145631067961,
+        "Donut": 0.7424381301558203,
+        "Edge-Loc": 0.8442776735459663,
+        "Edge-Ring": 0.8596837944664032,
+        "Loc": 0.8575293056807936,
+        "Near-full": 0.12209302325581395,
+        "Random": 0.5232187020043092,
+        "Scratch": 0.9083333333333333
+      }
+    },
+    "H2_edge_ring_lower_yield_than_none": {
+      "test": "Mann-Whitney U (one-sided)",
+      "U": 372926855.5,
+      "p": 0.0,
+      "rank_biserial": 0.4773758354587615,
+      "median_edge_ring": 0.8596837944664032,
+      "median_none": 0.9017132551848512
+    },
+    "H3_pattern_rate_vs_slot_half": {
+      "test": "chi-square 2x2",
+      "chi2": 2.161228197704622,
+      "p": 0.14153152366816077,
+      "dof": 1,
+      "cramers_v": 0.0035350049756025345,
+      "pattern_rate": {
+        "slots 1-12": 0.14623943678950732,
+        "slots 13-25": 0.14876051423936354
+      }
+    },
+    "H4_pattern_mix_vs_product": {
+      "test": "chi-square",
+      "chi2": 13518.59684091231,
+      "p": 0.0,
+      "dof": 28,
+      "cramers_v": 0.642186739545126,
+      "products": [
+        515,
+        1075,
+        2126,
+        3036,
+        533
+      ]
+    },
+    "H5_edge_ring_share_early_vs_late_lots": {
+      "test": "chi-square 2x2",
+      "chi2": 5781.917456370356,
+      "p": 0.0,
+      "dof": 1,
+      "cramers_v": 0.4759968927470737,
+      "edge_ring_share": {
+        "early lots": 0.6099202002816461,
+        "late lots": 0.14791552170840858
+      }
+    }
+  }
+}

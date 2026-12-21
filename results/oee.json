@@ -1,0 +1,80 @@
+{
+  "SYNTHETIC": true,
+  "note": "synthetic tool event logs from a seeded generator; not real equipment data",
+  "seed": 20261221,
+  "days": 28,
+  "n_events": 353,
+  "tools": [
+    {
+      "tool_id": "SYN-INSP-01",
+      "total_h": 672.0,
+      "planned_h": 655.4619444444445,
+      "productive_h": 622.3308333333333,
+      "unscheduled_down_h": 17.170833333333334,
+      "wafers_processed": 34574,
+      "wafers_rejected": 137,
+      "availability": 0.9494537991230103,
+      "performance": 0.9259276617340456,
+      "quality": 0.9960374848151791,
+      "oee": 0.8756419878601309,
+      "n_unscheduled_downs": 8,
+      "mtbf_h": 77.79135416666666,
+      "mttr_h": 2.146354166666667
+    },
+    {
+      "tool_id": "SYN-INSP-02",
+      "total_h": 672.0,
+      "planned_h": 609.9780555555556,
+      "productive_h": 540.8144444444445,
+      "unscheduled_down_h": 42.66027777777778,
+      "wafers_processed": 28238,
+      "wafers_rejected": 172,
+      "availability": 0.8866129519231338,
+      "performance": 0.8702307014317912,
+      "quality": 0.9939089170621149,
+      "oee": 0.7668581884320975,
+      "n_unscheduled_downs": 12,
+      "mtbf_h": 45.06787037037037,
+      "mttr_h": 3.5550231481481482
+    },
+    {
+      "tool_id": "SYN-INSP-03",
+      "total_h": 672.0,
+      "planned_h": 649.8852777777778,
+      "productive_h": 613.9202777777778,
+      "unscheduled_down_h": 11.011666666666667,
+      "wafers_processed": 27956,
+      "wafers_rejected": 83,
+      "availability": 0.944659463401019,
+      "performance": 0.9486845242754556,
+      "quality": 0.9970310487909572,
+      "oee": 0.893523087621875,
+      "n_unscheduled_downs": 5,
+      "mtbf_h": 122.78405555555555,
+      "mttr_h": 2.2023333333333333
+    },
+    {
+      "tool_id": "SYN-REVIEW-01",
+      "total_h": 671.9999999999999,
+      "planned_h": 648.8661111111111,
+      "productive_h": 568.2836111111111,
+      "unscheduled_down_h": 43.928333333333335,
+      "wafers_processed": 15462,
+      "wafers_rejected": 172,
+      "availability": 0.8758102810115767,
+      "performance": 0.906941516388775,
+      "quality": 0.9888759539516233,
+      "oee": 0.7854727777259305,
+      "n_unscheduled_downs": 11,
+      "mtbf_h": 51.66214646464646,
+      "mttr_h": 3.9934848484848486
+    }
+  ],
+  "fleet": {
+    "oee_mean": 0.8303740104100086,
+    "worst_tool": "SYN-INSP-02",
+    "worst_oee": 0.7668581884320975,
+    "best_tool": "SYN-INSP-03",
+    "best_oee": 0.893523087621875
+  }
+}

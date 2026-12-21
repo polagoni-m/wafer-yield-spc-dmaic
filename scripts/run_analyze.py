@@ -50,7 +50,8 @@ def main():
     g = pat.groupby("label").agg(wafers=("wafer_id", "size"), fails=("n_fail", "sum"), dies=("n_dies", "sum"))
     g["excess_fail_dies"] = g["fails"] - base_rate * g["dies"]
     par_w = g["wafers"].sort_values(ascending=False)
-    par_f = g["excess_fail_dies"].sort_values(ascending=False)
+    # a class whose fail rate is below the 'none' baseline contributes no excess loss (clipped at 0)
+    par_f = g["excess_fail_dies"].clip(lower=0).sort_values(ascending=False)
 
     tests = {}
     # H1: die yield differs across the 8 pattern classes (Kruskal-Wallis)
@@ -104,6 +105,8 @@ def main():
         "pareto_by_wafers_cum_pct": {k: float(v) for k, v in (100 * par_w.cumsum() / par_w.sum()).items()},
         "pareto_by_excess_fail_dies": {k: float(v) for k, v in par_f.items()},
         "pareto_by_excess_fail_dies_cum_pct": {k: float(v) for k, v in (100 * par_f.cumsum() / par_f.sum()).items()},
+        "excess_fail_dies_unclipped": {k: float(v) for k, v in g["excess_fail_dies"].items()},
+        "fail_rate_by_class": {k: float(v) for k, v in (g["fails"] / g["dies"]).items()},
         "none_baseline_fail_rate": float(base_rate),
         "n_patterned_wafers": int(len(pat)),
         "tests": tests,

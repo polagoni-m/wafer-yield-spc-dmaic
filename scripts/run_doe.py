@@ -54,6 +54,8 @@ def main():
         "design_coded": design.tolist(),
         "response": "validation macro-F1",
         "replicates": "training seeds 0 and 1",
+        "training_none_cap": json.loads((work / "models" / runs[0]["model"] / "summary.json").read_text())["config"]["none_cap"],
+        "training_epochs": json.loads((work / "models" / runs[0]["model"] / "summary.json").read_text())["config"]["epochs"],
         "y": y.tolist(),
         "runs": runs,
         "analysis": res,

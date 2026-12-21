@@ -19,7 +19,7 @@ python scripts/run_rules.py             # results/rules_val.json (train + val on
 bash scripts/run_doe_training.sh        # 9 CNN runs (DOE cells x 2 seeds + 1 Gage operator)
 python scripts/run_gage.py              # results/gage_rr.json
 python scripts/run_doe.py               # results/doe.json
-python scripts/train_cnn.py --name final --from-doe --epochs 10 --seed 0
+python scripts/train_cnn.py --name final --from-doe --epochs 10 --seed 0 --none-cap 20000
 python scripts/evaluate_test.py         # the only step that reads the test split
 python scripts/run_secom.py             # results/secom.json, secom_sensor_ranking.csv
 python scripts/run_oee.py               # SYNTHETIC tool logs + results/oee.json

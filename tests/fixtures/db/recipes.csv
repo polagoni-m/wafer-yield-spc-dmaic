@@ -1,0 +1,3 @@
+name,classifier,map_resolution,decision_threshold,augmentation,notes
+rules-v1,rules,,,,fixture
+cnn-final,cnn,32,0.5,true,fixture

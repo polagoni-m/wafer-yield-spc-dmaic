@@ -21,6 +21,7 @@ python scripts/run_gage.py              # results/gage_rr.json
 python scripts/run_doe.py               # results/doe.json
 python scripts/train_cnn.py --name final --from-doe --epochs 10 --seed 0 --none-cap 20000
 python scripts/evaluate_test.py         # the only step that reads the test split
+python scripts/check_lot_split.py       # sensitivity check on a lot-grouped split (one more CNN run)
 python scripts/run_secom.py             # results/secom.json, secom_sensor_ranking.csv
 python scripts/run_oee.py               # SYNTHETIC tool logs + results/oee.json
 python scripts/run_analyze.py           # results/analyze.json, Pareto + fishbone figures

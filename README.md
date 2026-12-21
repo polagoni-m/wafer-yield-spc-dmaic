@@ -20,7 +20,7 @@ any number in this README or in `docs/dmaic/` is not found there.
 
 | Topic | Result | Source |
 |---|---|---|
-| Pattern classification, held-out test split (25,943 wafers, touched once) | CNN macro-F1 **0.890** vs rule-based baseline 0.620 | `results/test_metrics.json` |
+| Pattern classification, held-out test split (25,943 wafers, touched once) | CNN macro-F1 **0.890** vs rule-based baseline 0.620 (wafer-level split); 0.875 vs 0.575 with lots kept apart | `results/test_metrics.json`, `results/lot_split_check.json` |
 | Classifier as a gauge (Gage R&R, ANOVA, 10 parts x 3 seed-operators x 3 views) | total Gage R&R 4.6 % of study variation, ndc 30; on 100 random wafers (narrower part spread) 17.4 %, ndc 7 (marginal) | `results/gage_rr.json` |
 | `2^3` DOE on the inspection recipe (validation macro-F1) | best cell 0.876; only the decision threshold is significant (effect 0.0284) | `results/doe.json` |
 | Die yield per wafer, all wafers | mean 0.903, median 0.929 | `results/yield_models.json` |
@@ -63,9 +63,17 @@ Code: MIT (`LICENSE`). The pickle (`WM811K.pkl`, the same table often called `LS
 
 ## 1. Defect-pattern classification
 
-* Labelled maps: 172,950 (147,431 of them 'none'). Stratified split `70/15/15` with a fixed seed;
-  the test split is read by one script only (`scripts/evaluate_test.py`), which hashes the frozen
-  configuration and refuses to overwrite test results produced with a different configuration.
+* Labelled maps: 172,950 (147,431 of them 'none'). Stratified split `70/15/15` with a fixed seed,
+  drawn at wafer level; the test split is read by one script only (`scripts/evaluate_test.py`), which
+  hashes the frozen configuration and refuses to overwrite test results produced with a different
+  configuration.
+* **Lot overlap check** (`scripts/check_lot_split.py`, `results/lot_split_check.json`). Because the split is
+  per wafer, 98.3 % of test wafers come from lots that also have training wafers, and 68.0 % of patterned
+  test wafers share their lot with a training wafer of the same pattern. Repeating the comparison on a
+  lot-grouped split (no lot in two splits, 26,075 test wafers, same recipe, rules re-tuned on its training
+  part) gives CNN macro-F1 0.875 and rules 0.575: both drop a little and the gap between them stays. The
+  per-class table below is from the wafer-level split; the lot-grouped figures are the safer estimate for
+  lots the model has never seen.
 * **Rule-based baseline** (`src/waferdmaic/rules.py`): fail density in radial rings and angular
   sectors, outer-ring uniformity and the geometry of the largest failing cluster (size, centroid radius,
   elongation, fill), fed through an ordered decision list. Only the thresholds are tuned, on the training
@@ -229,6 +237,8 @@ tests/            unit, README-number and database integration tests
   under the stated area assumption.
 * About half of the full lots of the charted product form a separate low-fail stream of unknown origin;
   the charts cover the main stream only.
+* The main split is drawn per wafer, so lots are shared between train, validation and test; the
+  lot-grouped check is one seed of the final recipe, not a re-run of the DOE.
 * The CNN is deliberately small and CPU-trained; the class labels of WM-811K are known to contain noise,
   and rare classes (Near-full, Donut) have few test wafers, so their recall has wide uncertainty.
 * In the Gage R&R the "operators" are training seeds and the "replicates" are rotated/flipped views of

@@ -46,4 +46,6 @@ The effect and ANOVA code is unit-tested on a hand-worked `2^2` example (`tests/
 
 The best cell, threshold 0.8, resolution 32 px, augmentation off (mean validation macro-F1 0.876), becomes the recipe of the final model (`scripts/train_cnn.py --from-doe`).
 That model is evaluated once on the held-out test split: macro-F1 0.890 against
-0.620 for the rule-based baseline (`results/test_metrics.json`).
+0.620 for the rule-based baseline (`results/test_metrics.json`). The split is drawn per wafer, so lots are
+shared between splits; on a lot-grouped split with the same recipe the result is 0.875 against 0.575
+(`results/lot_split_check.json`), so the improvement holds on lots the model has not seen.

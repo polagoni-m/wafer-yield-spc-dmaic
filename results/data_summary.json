@@ -1,0 +1,176 @@
+{
+  "source_file": "WM811K.pkl",
+  "source_sha256": "72060522b054d74b102308482b4c2e491d7cc79086d4d942c8d5b645ee9372ad",
+  "n_wafers": 811457,
+  "n_lots": 46293,
+  "n_labelled": 172950,
+  "n_unlabelled": 638507,
+  "n_products_by_die_count": 1266,
+  "die_size_equals_die_count_frac": 1.0,
+  "dies_per_wafer_min": 3,
+  "dies_per_wafer_median": 953.0,
+  "dies_per_wafer_max": 48099,
+  "overall_die_yield": 0.9327678556915299,
+  "split_seed": 2026,
+  "split_fractions": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "class_counts": {
+    "train": {
+      "Center": 3006,
+      "Donut": 389,
+      "Edge-Loc": 3632,
+      "Edge-Ring": 6776,
+      "Loc": 2515,
+      "Near-full": 104,
+      "Random": 606,
+      "Scratch": 835,
+      "none": 103202
+    },
+    "val": {
+      "Center": 644,
+      "Donut": 83,
+      "Edge-Loc": 778,
+      "Edge-Ring": 1452,
+      "Loc": 539,
+      "Near-full": 23,
+      "Random": 130,
+      "Scratch": 179,
+      "none": 22114
+    },
+    "test": {
+      "Center": 644,
+      "Donut": 83,
+      "Edge-Loc": 779,
+      "Edge-Ring": 1452,
+      "Loc": 539,
+      "Near-full": 22,
+      "Random": 130,
+      "Scratch": 179,
+      "none": 22115
+    }
+  },
+  "class_counts_total": {
+    "Center": 4294,
+    "Donut": 555,
+    "Edge-Loc": 5189,
+    "Edge-Ring": 9680,
+    "Loc": 3593,
+    "Near-full": 149,
+    "Random": 866,
+    "Scratch": 1193,
+    "none": 147431
+  },
+  "fixture_wafer_ids": [
+    [
+      "Center",
+      591337
+    ],
+    [
+      "Center",
+      588902
+    ],
+    [
+      "Center",
+      704075
+    ],
+    [
+      "Donut",
+      7348
+    ],
+    [
+      "Donut",
+      82439
+    ],
+    [
+      "Donut",
+      7949
+    ],
+    [
+      "Edge-Loc",
+      732130
+    ],
+    [
+      "Edge-Loc",
+      680604
+    ],
+    [
+      "Edge-Loc",
+      793076
+    ],
+    [
+      "Edge-Ring",
+      353011
+    ],
+    [
+      "Edge-Ring",
+      267600
+    ],
+    [
+      "Edge-Ring",
+      329194
+    ],
+    [
+      "Loc",
+      757803
+    ],
+    [
+      "Loc",
+      711716
+    ],
+    [
+      "Loc",
+      319821
+    ],
+    [
+      "Near-full",
+      763207
+    ],
+    [
+      "Near-full",
+      728933
+    ],
+    [
+      "Near-full",
+      3541
+    ],
+    [
+      "Random",
+      19373
+    ],
+    [
+      "Random",
+      723731
+    ],
+    [
+      "Random",
+      18131
+    ],
+    [
+      "Scratch",
+      330710
+    ],
+    [
+      "Scratch",
+      684566
+    ],
+    [
+      "Scratch",
+      161672
+    ],
+    [
+      "none",
+      4861
+    ],
+    [
+      "none",
+      953
+    ],
+    [
+      "none",
+      711262
+    ]
+  ]
+}

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "waferdmaic"
+version = "0.1.0"
+description = "Wafer-map defect classification, yield modelling, SPC and Six Sigma DMAIC methods applied to public data"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+filterwarnings = [
+    "ignore::DeprecationWarning:matplotlib.*",
+]
+markers = [
+    "db: integration tests that need a PostgreSQL server (DATABASE_URL)",
+]

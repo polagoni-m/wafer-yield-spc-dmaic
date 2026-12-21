@@ -40,6 +40,11 @@ def test_rule4_eight_in_a_row_same_side():
     assert we([0.1] * 7 + [-0.2])[4] == []
 
 
+def test_rule4_seven_in_a_row_is_not_enough():
+    assert we([-0.1] + [0.1] * 7)[4] == []
+    assert we([-0.1] + [0.1] * 8)[4] == [8]
+
+
 def test_rule4_counts_each_extension():
     r = we([-0.3] * 10)
     assert r[4] == [7, 8, 9]

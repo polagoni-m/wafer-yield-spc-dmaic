@@ -55,6 +55,22 @@ def test_laney_widens_limits_for_overdispersed_data():
     assert (laney.ucl - laney.center).mean() > 5 * (plain.ucl - plain.center).mean()
 
 
+def test_laney_p_and_u_limits_by_hand():
+    d = np.array([10, 30, 15, 40, 20], float)
+    n = np.array([200, 250, 220, 260, 230], float)
+    pbar = d.sum() / n.sum()
+    s = np.sqrt(pbar * (1 - pbar) / n)
+    zz = (d / n - pbar) / s
+    sigma_z = np.mean(np.abs(np.diff(zz))) / 1.128  # MR-bar / d2(2)
+    np.testing.assert_allclose(spc.p_chart(d, n, laney=True).ucl, pbar + 3 * s * sigma_z)
+    units = np.array([5, 6, 5, 7, 6], float)
+    ubar = d.sum() / units.sum()
+    su = np.sqrt(ubar / units)
+    zu = (d / units - ubar) / su
+    sz_u = np.mean(np.abs(np.diff(zu))) / 1.128
+    np.testing.assert_allclose(spc.u_chart(d, units, laney=True).ucl, ubar + 3 * su * sz_u)
+
+
 def test_laney_close_to_plain_for_binomial_data():
     rng = np.random.default_rng(2)
     n = np.full(500, 1000)

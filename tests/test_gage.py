@@ -26,6 +26,23 @@ def test_matches_sas_published_variance_components():
     assert sv["Part-to-Part"] == pytest.approx(0.99282, abs=5e-5)    # PV
 
 
+def test_ndc_sas_example():
+    # ndc = floor(1.41 * PV / GRR); GRR = sqrt(EV^2 + AV^2 + IV^2) = 0.3431, PV = 0.9928 -> 1.41 * 2.894 = 4.08
+    assert anova_gage_rr(Y)["ndc"] == 4
+
+
+def test_ndc_uses_part_over_gage_ratio():
+    rng = np.random.default_rng(5)
+    y = np.linspace(0, 1, 10)[:, None, None] + rng.normal(0, 0.20, (10, 3, 3))
+    g = anova_gage_rr(y)
+    v = g["variance"]
+    expected = int(np.floor(1.41 * np.sqrt(v["Part-to-Part"] / v["Total Gage R&R"])))
+    assert g["ndc"] == expected
+    # the data are chosen so that the common mistakes give a different answer
+    assert expected != int(np.floor(1.41 * np.sqrt(v["Total Variation"] / v["Total Gage R&R"])))
+    assert expected != int(np.floor(np.sqrt(v["Part-to-Part"] / v["Total Gage R&R"])))
+
+
 def test_anova_sums_of_squares_add_up():
     g = anova_gage_rr(Y)
     a = g["anova"]

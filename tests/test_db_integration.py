@@ -46,7 +46,7 @@ def test_yield_by_lot_view(conn):
     assert v.loc[1, "die_yield"] == pytest.approx(0.9)
     assert v.loc[2, "die_yield"] == pytest.approx(0.9)
     assert v.loc[3, "die_yield"] == pytest.approx(0.5)
-    assert v.loc[3, "defect_density_cm2"] == pytest.approx(math.log(2))
+    assert v.loc[3, "defect_density_cm2"] == pytest.approx(math.log(2) / 0.5)  # die area 0.5 cm^2 in lot 3
     assert v.loc[1, "defect_density_cm2"] == pytest.approx(-math.log(0.9))
     assert v.loc[2, "mean_wafer_yield"] == pytest.approx(0.9)
     assert int(v.loc[3, "wafers"]) == 4

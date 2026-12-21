@@ -241,6 +241,7 @@ tests/            unit, README-number and database integration tests
   lot-grouped check is one seed of the final recipe, not a re-run of the DOE.
 * The CNN is deliberately small and CPU-trained; the class labels of WM-811K are known to contain noise,
   and rare classes (Near-full, Donut) have few test wafers, so their recall has wide uncertainty.
+* The Gage R&R was run on the Measure-phase CNN recipe (augmentation on), not on the final recipe.
 * In the Gage R&R the "operators" are training seeds and the "replicates" are rotated/flipped views of
   the same map, not repeated physical scans. In the DOE the threshold factor reuses the same trained
   models, so the ANOVA p-values are approximate.

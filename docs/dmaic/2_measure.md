@@ -43,7 +43,15 @@ Attribute agreement on 2,000 validation wafers (predicted class at threshold `0.
 nine readings (seeds x views) agree on 93.0 % of wafers; within one seed the three views agree on
 96.5 %; all nine agree *and* match the label on 91.5 %.
 
-Verdict against the usual AIAG guidance: total Gage R&R is below `10 %`: acceptable; ndc meets the guideline of `5` or more.
+Verdict against the usual AIAG guidance (below `10 %` acceptable, `10-30 %` marginal, ndc `5` or more):
+acceptable on the 10-part study, whose parts span the score range the gauge has to separate; marginal on
+typical wafers (100 random parts). The gauge is fit to tell pattern from no-pattern wafers, and the
+marginal figure is the one to improve.
+
+Which recipe was measured: the three operator networks use the Measure-phase recipe (32 px maps, rotation /
+flip augmentation on, 6 epochs) and the attribute agreement uses threshold `0.5`. The final recipe chosen in
+Improve (augmentation off, threshold 0.8, 10 epochs) has not been put through its own Gage R&R; the control
+plan (`C6`, `R7`) requires that before release.
 
 The ANOVA Gage R&R code is unit-tested against the published SAS/QC gasket-thickness example
 (`tests/test_gage.py`; the variance components match to five decimals).

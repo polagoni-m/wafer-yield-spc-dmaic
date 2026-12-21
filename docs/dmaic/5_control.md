@@ -13,7 +13,7 @@ real line they would have to be recomputed on that line's own data before any us
 | `C3` | Lot disposition | fraction failing dies per lot | Laney p' limits (sigma_z 6.76) around p-bar 0.1668 | view `v_yield_by_lot` | every lot | Western Electric rules `1-4` | as `C2` |
 | `C4` | Lot stream check | low-fail stream share | bimodal split at 0.05 defects/cm^2 | lot-mean density | every lot | route lot to its own stream chart | `R5` if a lot falls in the gap |
 | `C5` | Inspection recipe | pattern call per wafer | recipe `cnn-final`: decision threshold 0.8, 32 px maps | table `defect_class_result` | every wafer | Pareto view `v_defect_pareto` | `R6` |
-| `C6` | Inspection recipe (measurement system) | Gage R&R of the pattern score | total Gage R&R %StudyVar, ndc (current: 4.6 %, 30) | `scripts/run_gage.py` | after any model or recipe change | AIAG acceptance bands | `R7` |
+| `C6` | Inspection recipe (measurement system) | Gage R&R of the pattern score | total Gage R&R %StudyVar, ndc (Measure-phase recipe: 4.6 %, 30; to be repeated for `cnn-final` before release) | `scripts/run_gage.py` | after any model or recipe change | AIAG acceptance bands | `R7` |
 | `C7` | Inspection recipe | per-class recall on a labelled audit sample | not below the frozen test result per class (`results/test_metrics.json`) | manual review of a random sample of flagged wafers | monthly | trend chart of recall | `R7` |
 | `C8` | Inspection tools (SYNTHETIC data) | OEE, MTBF, MTTR | fleet OEE reference 0.830 (synthetic) | view `v_tool_health` | daily | trend vs reference | `R8` |
 

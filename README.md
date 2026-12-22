@@ -217,6 +217,11 @@ CPU only. The CNN steps (`9` DOE/Gage runs plus the final model) take about two 
 and resume from per-epoch checkpoints. Tests: `python -m pytest -m "not db"`; with `DATABASE_URL` set,
 `python -m pytest -m db`.
 
+## Docs
+
+* [Design notes](docs/DESIGN_NOTES.md): pipeline diagram, the equations each module implements, design
+  choices, limits, and which script writes each headline result.
+
 ## Layout
 
 ```

@@ -18,9 +18,10 @@ from sklearn.base import BaseEstimator, TransformerMixin
 def load(folder: Path) -> tuple[pd.DataFrame, np.ndarray, pd.Series]:
     X = pd.read_csv(folder / "secom.data", sep=r"\s+", header=None)
     X.columns = [f"S{i:03d}" for i in range(X.shape[1])]
-    lab = pd.read_csv(folder / "secom_labels.data", sep=r"\s+", header=None, names=["y", "date", "time"])
-    y = (lab["y"].to_numpy() == 1).astype(int)  # 1 = fail
-    ts = pd.to_datetime(lab["date"] + " " + lab["time"], format="%d/%m/%Y %H:%M:%S")
+    # each label line is: -1|1 "DD/MM/YYYY HH:MM:SS" (the timestamp is quoted and contains a space)
+    lines = [ln.split(None, 1) for ln in (folder / "secom_labels.data").read_text().splitlines() if ln.strip()]
+    y = np.array([int(code) == 1 for code, _ in lines], dtype=int)  # 1 = fail
+    ts = pd.to_datetime(pd.Series([stamp.strip().strip('"') for _, stamp in lines]), format="%d/%m/%Y %H:%M:%S")
     return X, y, ts
 
 

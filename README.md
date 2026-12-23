@@ -8,9 +8,6 @@ Six Sigma DMAIC case, built as **Six Sigma DMAIC methods applied to public data*
 * **SYNTHETIC tool event logs** from a seeded generator for OEE and the tool-health view (labelled as
   synthetic everywhere; they describe no real equipment).
 
-It is an analysis project on public data. Nothing here ran on, or was validated against, a manufacturing
-line, and the yield and inspection conclusions are limited to what these datasets contain.
-
 ![SPC charts](results/figures/spc_xbar_r.png)
 
 ## Headline results
@@ -78,7 +75,7 @@ Code: MIT (`LICENSE`). The pickle (`WM811K.pkl`, the same table often called `LS
   sectors, outer-ring uniformity and the geometry of the largest failing cluster (size, centroid radius,
   elongation, fill), fed through an ordered decision list. Only the thresholds are tuned, on the training
   split.
-* **Small CNN** (`src/waferdmaic/cnn.py`): maps resampled with area weighting to two channels (die
+* **CNN** (`src/waferdmaic/cnn.py`): maps resampled with area weighting to two channels (die
   coverage, failing-die coverage), three convolution blocks, trained on CPU. Final recipe from the DOE:
   threshold 0.8, resolution 32 px, augmentation off (mean validation macro-F1 0.876).
 * **Class imbalance handling** (disclosed): class-weighted cross-entropy (weight proportional to the
@@ -234,8 +231,10 @@ db/schema.sql     PostgreSQL schema and views
 tests/            unit, README-number and database integration tests
 ```
 
-## Limitations
+## Scope and limitations
 
+* This is an analysis of public data. Nothing here ran on, or was validated against, a manufacturing
+  line, and the yield and inspection conclusions are limited to what these datasets contain.
 * WM-811K is a set of bin maps without process history, timestamps or physical dimensions; die area,
   time order and the yield spec are assumptions, and the process-cause table is hypothesis, not finding.
 * Yield models cannot be discriminated on this die-area range; D0 is a killer-defect-equivalent density
